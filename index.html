@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Princess 💗</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #5c1744 0%,
+            #2b0b25 38%,
+            #120611 70%,
+            #050205 100%
+        );
+
+    color: white;
+}
+
+
+/* =========================================
+   SOFT BACKGROUND GLOW
+========================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: -30%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 105, 180, 0.12),
+            transparent 45%
+        );
+
+    animation: breathingGlow 8s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes breathingGlow {
+
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+#intro {
+
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 100;
+
+    cursor: pointer;
+
+    transition:
+        opacity 1.8s ease,
+        transform 1.8s ease;
+}
+
+
+#message {
+
+    text-align: center;
+
+    padding: 30px;
+
+    font-size:
+        clamp(28px, 6vw, 65px);
+
+    font-weight: normal;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,.6),
+        0 0 30px rgba(255,105,180,.5);
+
+    animation:
+        gentleFloat 4s ease-in-out infinite;
+}
+
+
+@keyframes gentleFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* =========================================
+   MAIN SCREEN
+========================================= */
+
+#romanticScreen {
+
+    position: fixed;
+    inset: 0;
+
+    display: none;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   BOUNCING MESSAGE
+========================================= */
+
+#loveMessage {
+
+    position: absolute;
+
+    left: 100px;
+    top: 100px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(40px, 9vw, 100px);
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+    white-space: nowrap;
+
+    color: #fff5fb;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    text-shadow:
+        0 0 5px white,
+        0 0 15px rgba(255,105,180,.8),
+        0 0 35px rgba(255,20,147,.5),
+        0 0 70px rgba(255,20,147,.3);
+
+    animation:
+        softPulse 5s ease-in-out infinite;
+
+    z-index: 20;
+}
+
+
+@keyframes softPulse {
+
+    0%, 100% {
+        opacity: .82;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.025);
+    }
+}
+
+
+/* =========================================
+   HEART PARTICLES
+========================================= */
+
+.heart {
+
+    position: fixed;
+
+    pointer-events: none;
+
+    z-index: 50;
+
+    color: #ff9bd2;
+
+    font-size: 18px;
+
+    text-shadow:
+        0 0 8px #ff69b4,
+        0 0 18px rgba(255,20,147,.7);
+
+    animation:
+        romanticHeart 2.2s
+        cubic-bezier(.2,.8,.2,1)
+        forwards;
+}
+
+
+@keyframes romanticHeart {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(0,0)
+            scale(.3)
+            rotate(0deg);
+    }
+
+    15% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(
+                var(--moveX),
+                var(--moveY)
+            )
+            scale(1)
+            rotate(var(--rotation));
+    }
+}
+
+
+/* =========================================
+   FLOATING BACKGROUND HEARTS
+========================================= */
+
+.floatingHeart {
+
+    position: fixed;
+
+    bottom: -40px;
+
+    color:
+        rgba(255,150,210,.25);
+
+    pointer-events: none;
+
+    z-index: 2;
+
+    animation:
+        riseHeart
+        var(--duration)
+        linear forwards;
+}
+
+
+@keyframes riseHeart {
+
+    0% {
+
+        transform:
+            translateY(0)
+            translateX(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    15% {
+
+        opacity: .7;
+    }
+
+    50% {
+
+        transform:
+            translateY(-50vh)
+            translateX(var(--sway))
+            rotate(120deg);
+    }
+
+    100% {
+
+        transform:
+            translateY(-115vh)
+            translateX(calc(var(--sway) * -1))
+            rotate(300deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   SMALL INSTRUCTION
+========================================= */
+
+#hint {
+
+    position: fixed;
+
+    bottom: 25px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    color:
+        rgba(255,255,255,.4);
+
+    z-index: 90;
+
+    transition:
+        opacity 1s ease;
+}
+
+
+/* =========================================
+   VIGNETTE
+========================================= */
+
+.vignette {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 80;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 40%,
+            rgba(0,0,0,.35) 100%
+        );
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     INTRO
+===================================== -->
+
+<div id="intro">
+
+    <div id="message">
+        Hmmm
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     ROMANTIC SCREEN
+===================================== -->
+
+<div id="romanticScreen">
+
+    <div id="loveMessage">
+        IMISSYOU
+    </div>
+
+</div>
+
+
+<div id="hint">
+    TAP THE SCREEN 💗
+</div>
+
+
+<div class="vignette"></div>
+
+
+<script>
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const intro =
+    document.getElementById("intro");
+
+const message =
+    document.getElementById("message");
+
+const romanticScreen =
+    document.getElementById("romanticScreen");
+
+const loveMessage =
+    document.getElementById("loveMessage");
+
+const hint =
+    document.getElementById("hint");
+
+
+/* =========================================
+   INTRO SEQUENCE
+========================================= */
+
+const introMessages = [
+
+    "Hmmm",
+
+    "Hi, there my princess 👋",
+
+    "I have something to tell you"
+
+];
+
+let currentMessage = 0;
+
+
+intro.addEventListener("click", () => {
+
+    currentMessage++;
+
+
+    if (
+        currentMessage <
+        introMessages.length
+    ) {
+
+        message.style.opacity = "0";
+
+        message.style.transform =
+            "translateY(10px)";
+
+        setTimeout(() => {
+
+            message.textContent =
+                introMessages[currentMessage];
+
+            message.style.opacity = "1";
+
+            message.style.transform =
+                "translateY(0)";
+
+        }, 500);
+
+        return;
+    }
+
+
+    /* =====================================
+       TRANSITION
+    ===================================== */
+
+    message.style.opacity = "0";
+
+    intro.style.transform =
+        "scale(1.08)";
+
+    intro.style.opacity = "0";
+
+
+    setTimeout(() => {
+
+        intro.style.display = "none";
+
+        romanticScreen.style.display =
+            "block";
+
+        hint.textContent =
+            "TAP ANYWHERE 💗";
+
+        startLoveAnimation();
+
+        createFloatingHearts();
+
+    }, 1800);
+
+});
+
+
+/* =========================================
+   BOUNCING VARIABLES
+========================================= */
+
+let x = 100;
+let y = 120;
+
+
+/*
+    VERY SLOW MOVEMENT
+*/
+
+let speedX = 0.65;
+let speedY = 0.48;
+
+
+/* =========================================
+   LOVE ANIMATION
+========================================= */
+
+function startLoveAnimation() {
+
+    requestAnimationFrame(
+        animateLove
+    );
+
+}
+
+
+function animateLove() {
+
+    const width =
+        window.innerWidth;
+
+    const height =
+        window.innerHeight;
+
+
+    const messageWidth =
+        loveMessage.offsetWidth;
+
+    const messageHeight =
+        loveMessage.offsetHeight;
+
+
+    x += speedX;
+
+    y += speedY;
+
+
+    let bounced = false;
+
+
+    /* LEFT */
+
+    if (x <= 0) {
+
+        x = 0;
+
+        speedX =
+            Math.abs(speedX);
+
+        bounced = true;
+
+    }
+
+
+    /* RIGHT */
+
+    if (
+        x + messageWidth >=
+        width
+    ) {
+
+        x =
+            width - messageWidth;
+
+        speedX =
+            -Math.abs(speedX);
+
+        bounced = true;
+
+    }
+
+
+    /* TOP */
+
+    if (y <= 0) {
+
+        y = 0;
+
+        speedY =
+            Math.abs(speedY);
+
+        bounced = true;
+
+    }
+
+
+    /* BOTTOM */
+
+    if (
+        y + messageHeight >=
+        height
+    ) {
+
+        y =
+            height - messageHeight;
+
+        speedY =
+            -Math.abs(speedY);
+
+        bounced = true;
+
+    }
+
+
+    loveMessage.style.left =
+        x + "px";
+
+    loveMessage.style.top =
+        y + "px";
+
+
+    /* =====================================
+       HEARTS ON BOUNCE
+    ===================================== */
+
+    if (bounced) {
+
+        romanticBurst(
+
+            x + messageWidth / 2,
+
+            y + messageHeight / 2
+
+        );
+
+    }
+
+
+    requestAnimationFrame(
+        animateLove
+    );
+
+}
+
+
+/* =========================================
+   ROMANTIC HEART BURST
+========================================= */
+
+function romanticBurst(
+    centerX,
+    centerY
+) {
+
+    const amount = 7;
+
+
+    for (
+        let i = 0;
+        i < amount;
+        i++
+    ) {
+
+        const heart =
+            document.createElement("div");
+
+        heart.className =
+            "heart";
+
+
+        heart.textContent =
+            Math.random() > .5
+            ? "♡"
+            : "♥";
+
+
+        heart.style.left =
+            centerX + "px";
+
+        heart.style.top =
+            centerY + "px";
+
+
+        const angle =
+            Math.random() *
+            Math.PI * 2;
+
+
+        const distance =
+            35 +
+            Math.random() * 75;
+
+
+        const moveX =
+            Math.cos(angle) *
+            distance;
+
+
+        const moveY =
+            Math.sin(angle) *
+            distance;
+
+
+        heart.style.setProperty(
+            "--moveX",
+            moveX + "px"
+        );
+
+
+        heart.style.setProperty(
+            "--moveY",
+            moveY + "px"
+        );
+
+
+        heart.style.setProperty(
+            "--rotation",
+            (
+                Math.random() * 120 - 60
+            ) + "deg"
+        );
+
+
+        heart.style.fontSize =
+            (
+                12 +
+                Math.random() * 16
+            ) + "px";
+
+
+        document.body.appendChild(
+            heart
+        );
+
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 2300);
+
+    }
+
+}
+
+
+/* =========================================
+   CLICK ANYWHERE
+========================================= */
+
+romanticScreen.addEventListener(
+    "click",
+    (event) => {
+
+        romanticBurst(
+            event.clientX,
+            event.clientY
+        );
+
+    }
+);
+
+
+/* =========================================
+   CLICK IMISSYOU
+========================================= */
+
+loveMessage.addEventListener(
+    "click",
+    (event) => {
+
+        event.stopPropagation();
+
+
+        romanticBurst(
+            event.clientX,
+            event.clientY
+        );
+
+
+        /*
+           Tiny speed increase
+           while staying romantic
+        */
+
+        speedX *= 1.04;
+
+        speedY *= 1.04;
+
+
+        speedX =
+            Math.min(
+                Math.abs(speedX),
+                1.2
+            ) *
+            Math.sign(speedX);
+
+
+        speedY =
+            Math.min(
+                Math.abs(speedY),
+                1.2
+            ) *
+            Math.sign(speedY);
+
+    }
+);
+
+
+/* =========================================
+   FLOATING HEARTS
+========================================= */
+
+function createFloatingHearts() {
+
+    setInterval(() => {
+
+        const heart =
+            document.createElement("div");
+
+
+        heart.className =
+            "floatingHeart";
+
+
+        heart.textContent =
+            Math.random() > .5
+            ? "♡"
+            : "♥";
+
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+
+        heart.style.fontSize =
+            (
+                10 +
+                Math.random() * 20
+            ) + "px";
+
+
+        heart.style.setProperty(
+            "--duration",
+            (
+                7 +
+                Math.random() * 7
+            ) + "s"
+        );
+
+
+        heart.style.setProperty(
+            "--sway",
+            (
+                Math.random() * 160 - 80
+            ) + "px"
+        );
+
+
+        document.body.appendChild(
+            heart
+        );
+
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 15000);
+
+    }, 900);
+
+}
+
+
+/* =========================================
+   MOBILE / RESIZE SUPPORT
+========================================= */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        const maxX =
+            window.innerWidth -
+            loveMessage.offsetWidth;
+
+
+        const maxY =
+            window.innerHeight -
+            loveMessage.offsetHeight;
+
+
+        x = Math.max(
+            0,
+            Math.min(x, maxX)
+        );
+
+
+        y = Math.max(
+            0,
+            Math.min(y, maxY)
+        );
+
+    }
+);
+
+</script>
+
+</body>
+</html>
